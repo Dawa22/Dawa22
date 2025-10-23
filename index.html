@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroQuest - Tracker d'Hydratation Gamifié</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header avec profil et statistiques -->
+        <header class="header">
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <h2 id="userName">Hydro-Champion</h2>
+                    <div class="level-badge">
+                        <i class="fas fa-trophy"></i>
+                        <span>Niveau <span id="userLevel">1</span></span>
+                    </div>
+                </div>
+            </div>
+            <div class="stats-mini">
+                <div class="stat-item">
+                    <i class="fas fa-fire"></i>
+                    <span id="streak">0</span> jours
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-star"></i>
+                    <span id="totalPoints">0</span> pts
+                </div>
+            </div>
+        </header>
+
+        <!-- Section météo et recommandations -->
+        <section class="weather-section">
+            <div class="weather-card">
+                <div class="weather-icon">
+                    <i class="fas fa-cloud-sun" id="weatherIcon"></i>
+                </div>
+                <div class="weather-info">
+                    <h3 id="weatherTemp">--°C</h3>
+                    <p id="weatherDesc">Chargement...</p>
+                </div>
+                <div class="weather-recommendation">
+                    <i class="fas fa-lightbulb"></i>
+                    <p id="weatherAdvice">Calculez vos besoins en eau</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tracker principal d'eau -->
+        <section class="hydration-tracker">
+            <div class="tracker-header">
+                <h2>Hydratation du jour</h2>
+                <div class="date-display">
+                    <i class="fas fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+            </div>
+
+            <!-- Visualisation de la bouteille -->
+            <div class="bottle-container">
+                <div class="bottle">
+                    <div class="water-level" id="waterLevel"></div>
+                    <div class="bottle-markers">
+                        <div class="marker" style="bottom: 75%">75%</div>
+                        <div class="marker" style="bottom: 50%">50%</div>
+                        <div class="marker" style="bottom: 25%">25%</div>
+                    </div>
+                </div>
+                <div class="bottle-stats">
+                    <div class="current-amount">
+                        <span class="big-number" id="currentAmount">0</span>
+                        <span class="unit">ml</span>
+                    </div>
+                    <div class="goal-amount">
+                        <span>Objectif: <span id="goalAmount">2000</span> ml</span>
+                    </div>
+                    <div class="progress-percent">
+                        <span id="progressPercent">0</span>%
+                    </div>
+                </div>
+            </div>
+
+            <!-- Boutons d'ajout rapide -->
+            <div class="quick-add-buttons">
+                <button class="add-btn" data-amount="100">
+                    <i class="fas fa-wine-glass"></i>
+                    <span>100ml</span>
+                </button>
+                <button class="add-btn" data-amount="250">
+                    <i class="fas fa-glass-water"></i>
+                    <span>250ml</span>
+                </button>
+                <button class="add-btn featured" data-amount="500">
+                    <i class="fas fa-bottle-water"></i>
+                    <span>500ml</span>
+                </button>
+                <button class="add-btn" data-amount="750">
+                    <i class="fas fa-beer"></i>
+                    <span>750ml</span>
+                </button>
+            </div>
+
+            <!-- Input personnalisé -->
+            <div class="custom-input">
+                <input type="number" id="customAmount" placeholder="Quantité personnalisée (ml)" min="0" max="2000">
+                <button id="addCustomBtn">
+                    <i class="fas fa-plus"></i>
+                    Ajouter
+                </button>
+            </div>
+        </section>
+
+        <!-- Section activité physique -->
+        <section class="activity-section">
+            <h3><i class="fas fa-running"></i> Activité physique</h3>
+            <div class="activity-selector">
+                <button class="activity-btn" data-intensity="low">
+                    <i class="fas fa-walking"></i>
+                    <span>Légère</span>
+                </button>
+                <button class="activity-btn" data-intensity="medium">
+                    <i class="fas fa-person-biking"></i>
+                    <span>Modérée</span>
+                </button>
+                <button class="activity-btn" data-intensity="high">
+                    <i class="fas fa-person-running"></i>
+                    <span>Intense</span>
+                </button>
+            </div>
+            <div class="activity-info">
+                <p>Niveau actuel: <strong id="currentActivity">Aucune</strong></p>
+                <p>Objectif ajusté: <strong id="adjustedGoal">2000ml</strong></p>
+            </div>
+        </section>
+
+        <!-- Système de gamification -->
+        <section class="gamification-section">
+            <h3><i class="fas fa-medal"></i> Badges et Récompenses</h3>
+            <div class="badges-container">
+                <div class="badge locked" data-badge="first-drop">
+                    <i class="fas fa-droplet"></i>
+                    <span>Première Goutte</span>
+                    <p>Boire votre premier verre</p>
+                </div>
+                <div class="badge locked" data-badge="half-day">
+                    <i class="fas fa-glass-water-droplet"></i>
+                    <span>Mi-Journée</span>
+                    <p>Atteindre 50% de l'objectif</p>
+                </div>
+                <div class="badge locked" data-badge="daily-hero">
+                    <i class="fas fa-trophy"></i>
+                    <span>Héros du Jour</span>
+                    <p>Atteindre 100% de l'objectif</p>
+                </div>
+                <div class="badge locked" data-badge="week-warrior">
+                    <i class="fas fa-fire"></i>
+                    <span>Guerrier de la Semaine</span>
+                    <p>7 jours consécutifs</p>
+                </div>
+                <div class="badge locked" data-badge="hydration-master">
+                    <i class="fas fa-crown"></i>
+                    <span>Maître de l'Hydratation</span>
+                    <p>30 jours consécutifs</p>
+                </div>
+                <div class="badge locked" data-badge="weather-warrior">
+                    <i class="fas fa-cloud-sun-rain"></i>
+                    <span>Guerrier Météo</span>
+                    <p>S'adapter à toutes les météos</p>
+                </div>
+            </div>
+
+            <!-- Progression XP -->
+            <div class="xp-bar-container">
+                <div class="xp-info">
+                    <span>Niveau <span id="currentLevel">1</span></span>
+                    <span><span id="currentXP">0</span> / <span id="xpToNext">100</span> XP</span>
+                </div>
+                <div class="xp-bar">
+                    <div class="xp-progress" id="xpProgress"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rappels intelligents -->
+        <section class="reminders-section">
+            <h3><i class="fas fa-bell"></i> Rappels Intelligents</h3>
+            <div class="reminder-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="reminderSwitch">
+                    <span class="slider"></span>
+                </label>
+                <span>Activer les rappels</span>
+            </div>
+            <div class="reminder-settings" id="reminderSettings" style="display: none;">
+                <div class="setting-item">
+                    <label for="reminderInterval">Intervalle (minutes):</label>
+                    <select id="reminderInterval">
+                        <option value="30">30 minutes</option>
+                        <option value="60" selected>1 heure</option>
+                        <option value="90">1h30</option>
+                        <option value="120">2 heures</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="weatherBasedReminders" checked>
+                        Adapter selon la météo
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="activityBasedReminders" checked>
+                        Adapter selon l'activité
+                    </label>
+                </div>
+                <p class="reminder-info">
+                    <i class="fas fa-info-circle"></i>
+                    Prochain rappel dans <span id="nextReminderTime">--</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- Historique -->
+        <section class="history-section">
+            <h3><i class="fas fa-chart-line"></i> Historique</h3>
+            <div class="history-tabs">
+                <button class="tab-btn active" data-tab="today">Aujourd'hui</button>
+                <button class="tab-btn" data-tab="week">Cette Semaine</button>
+                <button class="tab-btn" data-tab="month">Ce Mois</button>
+            </div>
+            <div class="history-content">
+                <div class="history-chart" id="historyChart">
+                    <!-- Chart sera généré par JS -->
+                </div>
+                <div class="history-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <div>
+                            <p>Moyenne journalière</p>
+                            <strong id="avgDaily">0 ml</strong>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-bullseye"></i>
+                        <div>
+                            <p>Objectifs atteints</p>
+                            <strong id="goalsReached">0 jours</strong>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-percent"></i>
+                        <div>
+                            <p>Taux de réussite</p>
+                            <strong id="successRate">0%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bouton de réinitialisation -->
+        <section class="settings-section">
+            <button class="reset-btn" id="resetDayBtn">
+                <i class="fas fa-rotate-right"></i>
+                Réinitialiser le jour
+            </button>
+        </section>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Confetti pour célébrations -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
